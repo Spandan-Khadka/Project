@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<body>
+    {% extends "mastertemp.html" %}
+    <h1>{% block h1 %} Welcome To My Website {% endblock %}</h1>
+
+    {% block kura %}
+    <p>You can check about our members below:</p>
+    <p><a href="{% url 'members:Members' %}">Members</a></p>
+    {% endblock %}
+</body>
+</html>

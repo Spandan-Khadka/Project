@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h1>{% block h1 %} MEMBERS {% endblock %}</h1>
+        {% block kura %}
+        <ul>
+            {% for member in memberz %}
+                <li> <b>{{member.FirstName}}</b> <b>{{member.LastName}}</b> Lives in {{member.Address}}. Check Details: 
+                    <a href="{% url 'members:Details' member.id %}">Detail</a></li>
+            {% endfor %}    
+        </ul>
+        <p>Go Back to HomePage: <a href="{% url 'HomePage' %}">Home</a> </p>
+        {% endblock %}
+    </body>
+</html>

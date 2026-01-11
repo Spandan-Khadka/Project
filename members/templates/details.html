@@ -1,0 +1,18 @@
+{% extends "mastertemp.html" %}
+<!DOCTYPE html>
+<html>
+    <body>
+       
+        <h1>{% block h1 %} Details about {{member.FirstName}} {% endblock %}</h1>
+        {% block kura %}
+        <p>Name: {{member.FirstName}} {{member.LastName}}</p>
+
+        <p>Address: {{member.Address}}</p>
+        <p>Phone Number: {{member.Phone}}</p>
+        <p>Member Since: {{member.Date_Joined}}</p>
+
+        <p>Next Member: <a href="{% url 'members:Details' member.id|add:1 %}">NEXT</a></p>
+        <p>Back to Members page: <a href="{% url 'members:Members' %}">BACK</a></p>
+        {% endblock %}
+    </body>
+</html>
